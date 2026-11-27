@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "packageName",
+    "versionCode",
+    "versionName",
+    "description",
+    "required",
+    "enabled",
+    "downloadUrl",
+    "sha256",
+    "sizeBytes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "packageName": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.]+$"
+    },
+    "versionCode": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "versionName": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "downloadUrl": {
+      "type": "string",
+      "pattern": "^https://github\\.com/hshareef77/haluvi-app-updates/releases/download/"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sizeBytes": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}
