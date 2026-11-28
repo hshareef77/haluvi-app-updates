@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.hshareef.bmlnotification",
+  "applicationName": "BML Payment Monitor",
+  "versionName": "1.0",
+  "versionCode": 1,
+  "source": "configured-baseline-only"
+}

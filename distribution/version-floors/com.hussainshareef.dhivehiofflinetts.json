@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.hussainshareef.dhivehiofflinetts",
+  "applicationName": "Dhivehi Offline TTS",
+  "versionName": "0.16-eloquence-reading-dictionaries",
+  "versionCode": 16,
+  "source": "configured-baseline-only"
+}

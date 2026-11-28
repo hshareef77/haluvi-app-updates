@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.live",
+  "applicationName": "Haluvi Live",
+  "versionName": "0.37.0",
+  "versionCode": 37,
+  "source": "published-signed-release-baseline"
+}

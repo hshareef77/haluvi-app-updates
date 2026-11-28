@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.newsupdate.reader",
+  "applicationName": "Haluvi News",
+  "versionName": "0.4.4",
+  "versionCode": 21,
+  "source": "published-signed-release-baseline"
+}

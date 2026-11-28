@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.accessible.ussdrecharge.integrated",
+  "applicationName": "Recharge Manager",
+  "versionName": "2.16",
+  "versionCode": 21,
+  "source": "published-signed-release-baseline"
+}

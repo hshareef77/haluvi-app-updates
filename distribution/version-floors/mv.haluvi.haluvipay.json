@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.haluvipay",
+  "applicationName": "HaluviPay Customer",
+  "versionName": "1.0.11",
+  "versionCode": 12,
+  "source": "published-signed-release-baseline"
+}

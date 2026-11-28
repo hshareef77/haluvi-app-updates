@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.remote",
+  "applicationName": "Haluvi Remote",
+  "versionName": "0.6.2",
+  "versionCode": 12,
+  "source": "published-signed-release-baseline"
+}

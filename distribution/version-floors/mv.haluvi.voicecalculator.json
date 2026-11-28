@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.voicecalculator",
+  "applicationName": "Haluvi Voice Calculator",
+  "versionName": "1.1",
+  "versionCode": 1000002,
+  "source": "published-signed-release-baseline"
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.shareef.assistance",
+  "applicationName": "Accessible Assistance Relay",
+  "versionName": "0.1.7",
+  "versionCode": 8,
+  "source": "configured-baseline-only"
+}

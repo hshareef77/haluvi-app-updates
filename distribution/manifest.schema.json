@@ -47,6 +47,17 @@
     "sizeBytes": {
       "type": "integer",
       "minimum": 1
+    },
+    "applicationName": {
+      "type": "string"
+    },
+    "signingCertificateSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
     }
   },
   "additionalProperties": false

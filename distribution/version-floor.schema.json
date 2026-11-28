@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": ["schemaVersion", "packageName", "applicationName", "versionName", "versionCode"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "packageName": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_.]+$" },
+    "applicationName": { "type": "string", "minLength": 1 },
+    "versionName": { "type": "string", "minLength": 1 },
+    "versionCode": { "type": "integer", "minimum": 1 },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "signingCertificateSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "source": { "type": "string" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

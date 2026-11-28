@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.stream",
+  "applicationName": "Haluvi Stream",
+  "versionName": "2.5.1",
+  "versionCode": 1000004,
+  "source": "published-signed-release-baseline"
+}

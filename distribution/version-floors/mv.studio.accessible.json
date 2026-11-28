@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.studio.accessible",
+  "applicationName": "Developer Hub",
+  "versionName": "2.9",
+  "versionCode": 19,
+  "source": "published-signed-release-baseline",
+  "signingCertificateSha256": "8e80ab36333cafea4908bd7a4ccf682f8d9dcec2758d72c2b2e37826421745e"
+}

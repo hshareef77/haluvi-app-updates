@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.serviceconnector",
+  "applicationName": "Haluvi Service Connector",
+  "versionName": "2.62",
+  "versionCode": 75,
+  "source": "published-signed-release-baseline"
+}

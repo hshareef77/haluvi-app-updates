@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.meeting",
+  "applicationName": "Haluvi Meeting",
+  "versionName": "0.16.2",
+  "versionCode": 23,
+  "source": "published-signed-release-baseline"
+}

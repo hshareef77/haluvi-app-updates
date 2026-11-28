@@ -1,0 +1,27 @@
+name: Allocate Android version code
+description: Atomically reserve a monotonically increasing versionCode for this application in the calling repository.
+inputs:
+  package-name:
+    description: Android applicationId
+    required: true
+  minimum-version-code:
+    description: Known release floor from the source project
+    required: false
+    default: '1'
+  github-token:
+    description: Calling repository token with contents write permission
+    required: true
+outputs:
+  version-code:
+    description: Newly reserved internal Android version code
+    value: ${{ steps.reserve.outputs.version_code }}
+runs:
+  using: composite
+  steps:
+    - id: reserve
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PACKAGE_NAME: ${{ inputs.package-name }}
+        MINIMUM_VERSION_CODE: ${{ inputs.minimum-version-code }}
+      run: bash "$GITHUB_ACTION_PATH/allocate.sh"

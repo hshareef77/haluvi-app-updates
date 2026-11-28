@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.navigation",
+  "applicationName": "Haluvi Navigation",
+  "versionName": "3.21.4",
+  "versionCode": 43,
+  "source": "published-signed-release-baseline"
+}

@@ -1,0 +1,54 @@
+name: Verify and name Android release asset
+description: Validate APK/AAB package, version and signature, then create the standard user-facing filename.
+inputs:
+  artifact-path:
+    description: APK or AAB path produced by the build
+    required: true
+  application-name:
+    description: Human-readable Android application name
+    required: true
+  package-name:
+    description: Expected Android applicationId
+    required: true
+  version-code:
+    description: Allocated Android internal versionCode
+    required: true
+  version-name:
+    description: Optional expected versionName; blank uses verified artifact metadata
+    required: false
+    default: ''
+  variant:
+    description: Optional readable variant such as universal or arm64
+    required: false
+    default: ''
+  signing-cert-sha256:
+    description: Optional expected signing certificate SHA-256 fingerprint
+    required: false
+    default: ''
+outputs:
+  asset-path:
+    description: Verified standard-name artifact path
+    value: ${{ steps.prepare.outputs.asset_path }}
+  asset-name:
+    description: Standard-name artifact filename
+    value: ${{ steps.prepare.outputs.asset_name }}
+  version-name:
+    description: Verified Android versionName
+    value: ${{ steps.prepare.outputs.version_name }}
+  sha256:
+    description: Verified artifact SHA-256
+    value: ${{ steps.prepare.outputs.sha256 }}
+runs:
+  using: composite
+  steps:
+    - id: prepare
+      shell: bash
+      env:
+        ARTIFACT_PATH: ${{ inputs.artifact-path }}
+        APPLICATION_NAME: ${{ inputs.application-name }}
+        PACKAGE_NAME: ${{ inputs.package-name }}
+        VERSION_CODE: ${{ inputs.version-code }}
+        EXPECTED_VERSION_NAME: ${{ inputs.version-name }}
+        VARIANT: ${{ inputs.variant }}
+        EXPECTED_CERT_SHA256: ${{ inputs.signing-cert-sha256 }}
+      run: bash "$GITHUB_ACTION_PATH/prepare.sh"
