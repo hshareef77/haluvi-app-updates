@@ -173,9 +173,9 @@ class HaluviUpdater(private val activity: Activity) {
             dialog?.show();return
         }
         try{
-            val uri=FileProvider.getUriForFile(activity,id+".files",file)
+            val uri=FileProvider.getUriForFile(activity,id+".haluviupdates",file)
             awaitingInstaller=true
-            activity.startActivityForResult(Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),INSTALL_REQUEST)
+            activity.startActivityForResult(Intent(Intent.ACTION_INSTALL_PACKAGE).setData(uri).putExtra(Intent.EXTRA_RETURN_RESULT,true).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),INSTALL_REQUEST)
         }catch(e:Exception){
             awaitingInstaller=false
             installationRetry()
