@@ -22,11 +22,31 @@ ensure_branch() {
 }
 
 floor_code=0
-floor_url="https://raw.githubusercontent.com/hshareef77/haluvi-app-updates/main/distribution/version-floors/$PACKAGE_NAME.json"
-floor_json=$(curl --fail --silent --show-error --location --max-time 15 "$floor_url" 2>/dev/null || true)
-if [[ -n "$floor_json" ]]; then
-  floor_code=$(jq -r --arg p "$PACKAGE_NAME" 'select(.packageName==$p) | .versionCode // 0' <<<"$floor_json")
-fi
+floor_url="https://api.github.com/repos/hshareef77/haluvi-app-updates/contents/distribution/version-floors/$PACKAGE_NAME.json?ref=main"
+floor_response="$RUNNER_TEMP/android-version-floor-response.json"
+floor_http=$(curl --silent --show-error --location --max-time 20 \
+  --header 'Accept: application/vnd.github+json' \
+  --header 'X-GitHub-Api-Version: 2022-11-28' \
+  --output "$floor_response" --write-out '%{http_code}' "$floor_url") || {
+  echo "Unable to query the public Android version floor." >&2; exit 1;
+}
+case "$floor_http" in
+  200)
+    floor_encoded=$(jq -er '.content | strings' "$floor_response" | tr -d '\n')
+    floor_json=$(printf '%s' "$floor_encoded" | base64 --decode)
+    floor_package=$(jq -er '.packageName | strings' <<<"$floor_json")
+    [[ "$floor_package" == "$PACKAGE_NAME" ]] || { echo "Version-floor package identity mismatch." >&2; exit 1; }
+    floor_code=$(jq -er '.versionCode | numbers' <<<"$floor_json")
+    ;;
+  404)
+    # First release for an application that has no published baseline yet.
+    ;;
+  *)
+    echo "Unable to read the Android version floor (HTTP $floor_http)." >&2
+    cat "$floor_response" >&2
+    exit 1
+    ;;
+esac
 if (( floor_code + 1 > minimum )); then minimum=$((floor_code + 1)); fi
 
 ensure_branch
