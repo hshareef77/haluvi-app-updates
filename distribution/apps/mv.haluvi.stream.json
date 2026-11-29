@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.stream",
-  "versionCode": 1000008,
-  "versionName": "2.5.5",
-  "description": "automatic update testing",
+  "versionCode": 1000010,
+  "versionName": "2.5.7",
+  "description": "test",
   "required": false,
   "enabled": true,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000008-d8f3937b03e9\/mv.haluvi.stream-1000008.apk",
-  "sha256": "d8f3937b03e9d318487da84ed79e6766c05244884b6ce508bbbb9439ac1419e8",
-  "sizeBytes": 2096233
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000010-0b8c206bea25\/mv.haluvi.stream-1000010.apk",
+  "sha256": "0b8c206bea25a2ae9c204aeb5164e2dd38517c0ff2fb13e45090a27b3c892e5f",
+  "sizeBytes": 2100257
 }
