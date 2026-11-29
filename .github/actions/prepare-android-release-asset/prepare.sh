@@ -8,6 +8,25 @@ test -s "$ARTIFACT_PATH" || { echo "Android build output is missing or empty." >
 [[ "$VERSION_CODE" =~ ^[1-9][0-9]*$ ]] || { echo "Allocated versionCode is invalid." >&2; exit 1; }
 slug=$(printf '%s' "$APPLICATION_NAME" | sed -E 's/[^A-Za-z0-9]+/-/g;s/^-|-$//g')
 [[ -n "$slug" ]] || { echo "Application name cannot be used for an asset filename." >&2; exit 1; }
+# Every release must keep the Developer Hub updater: a build without it can never be offered a later
+# update, so people would silently stay on that version. The check reads the packaged manifest, so it
+# also holds after code shrinking.
+check_updater() {
+  local manifest_text="$1"
+  if [[ "${REQUIRE_UPDATER:-true}" == "false" ]]; then
+    echo "Updater check skipped (require-updater: false)."
+    return 0
+  fi
+  grep -Fq "${PACKAGE_NAME}.haluviupdates" <<<"$manifest_text" || {
+    echo "::error::This build does not contain the Haluvi updater (no ${PACKAGE_NAME}.haluviupdates provider). Build from the branch that includes the Developer Hub updater; people who install this build would never be offered later updates." >&2
+    exit 1
+  }
+  grep -Fq "android.permission.REQUEST_INSTALL_PACKAGES" <<<"$manifest_text" || {
+    echo "::error::This build does not request REQUEST_INSTALL_PACKAGES, so the Haluvi updater could not install updates." >&2
+    exit 1
+  }
+  echo "Haluvi updater present."
+}
 ext="${ARTIFACT_PATH##*.}"
 ext=$(printf '%s' "$ext" | tr '[:upper:]' '[:lower:]')
 if [[ "$ext" == "apk" ]]; then
@@ -25,6 +44,8 @@ if [[ "$ext" == "apk" ]]; then
   if [[ -n "${EXPECTED_VERSION_NAME:-}" && "$actual_name" != "$EXPECTED_VERSION_NAME" ]]; then
     echo "APK versionName mismatch: expected $EXPECTED_VERSION_NAME, got $actual_name" >&2; exit 1
   fi
+  manifest_tree=$("$aapt" dump xmltree "$ARTIFACT_PATH" AndroidManifest.xml)
+  check_updater "$manifest_tree"
   cert_output=$("$apksigner" verify --verbose --print-certs "$ARTIFACT_PATH")
   cert=$(sed -n 's/.*certificate SHA-256 digest: //p' <<<"$cert_output" | head -1 | tr -d ' :' | tr '[:upper:]' '[:lower:]')
   [[ -n "$cert" ]] || { echo "APK signature could not be verified." >&2; exit 1; }
@@ -40,6 +61,7 @@ elif [[ "$ext" == "aab" ]]; then
       --output "$bundletool_jar"
   fi
   manifest=$(java -jar "$bundletool_jar" dump manifest --bundle "$ARTIFACT_PATH" --module base)
+  check_updater "$manifest"
   metadata=$(python3 -c 'import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read()); a="{http://schemas.android.com/apk/res/android}"; print(r.attrib.get("package","")); print(r.attrib.get(a+"versionCode","")); print(r.attrib.get(a+"versionName",""))' <<<"$manifest")
   actual_package=$(sed -n '1p' <<<"$metadata")
   actual_code=$(sed -n '2p' <<<"$metadata")

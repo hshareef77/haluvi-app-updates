@@ -25,6 +25,13 @@ inputs:
     description: Optional expected signing certificate SHA-256 fingerprint
     required: false
     default: ''
+  require-updater:
+    description: >-
+      Require the Haluvi updater (provider <applicationId>.haluviupdates and REQUEST_INSTALL_PACKAGES)
+      in the artifact, so a release can never stop people receiving Developer Hub updates. Set 'false'
+      only for an application that is deliberately not distributed through Developer Hub.
+    required: false
+    default: 'true'
 outputs:
   asset-path:
     description: Verified standard-name artifact path
@@ -51,4 +58,5 @@ runs:
         EXPECTED_VERSION_NAME: ${{ inputs.version-name }}
         VARIANT: ${{ inputs.variant }}
         EXPECTED_CERT_SHA256: ${{ inputs.signing-cert-sha256 }}
+        REQUIRE_UPDATER: ${{ inputs.require-updater }}
       run: bash "$GITHUB_ACTION_PATH/prepare.sh"
