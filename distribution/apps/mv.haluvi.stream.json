@@ -4,7 +4,7 @@
   "versionCode": 1000006,
   "versionName": "2.5.3",
   "description": "test",
-  "required": false,
+  "required": true,
   "enabled": true,
   "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000006-69007887d72b\/mv.haluvi.stream-1000006.apk",
   "sha256": "69007887d72b62e2d4e7e2aaf3c1f8e3cb0867507150252bd635f47c6c552108",
