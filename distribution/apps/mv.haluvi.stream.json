@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.stream",
-  "versionCode": 1000005,
-  "versionName": "2.5.2",
-  "description": "recording fix and streaming improvements",
+  "versionCode": 1000006,
+  "versionName": "2.5.3",
+  "description": "test",
   "required": false,
   "enabled": true,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000005-5b9f257f6ba5\/mv.haluvi.stream-1000005.apk",
-  "sha256": "5b9f257f6ba5f94cf9270b970434320e73b254be19b5f2c559f46db066b25a49",
-  "sizeBytes": 2087273
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000006-69007887d72b\/mv.haluvi.stream-1000006.apk",
+  "sha256": "69007887d72b62e2d4e7e2aaf3c1f8e3cb0867507150252bd635f47c6c552108",
+  "sizeBytes": 2089221
 }
