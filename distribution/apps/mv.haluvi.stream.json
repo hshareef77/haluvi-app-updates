@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.stream",
-  "versionCode": 1000010,
-  "versionName": "2.5.7",
-  "description": "test",
-  "required": false,
+  "versionCode": 1000020,
+  "versionName": "2.6.8",
+  "description": "Fixed playback and recording problems. You can now record in both audio-only and video mode, including YouTube channels like Dhaaris TV. The player also no longer stays in the notification panel after you stop playback.",
+  "required": true,
   "enabled": true,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000010-0b8c206bea25\/mv.haluvi.stream-1000010.apk",
-  "sha256": "0b8c206bea25a2ae9c204aeb5164e2dd38517c0ff2fb13e45090a27b3c892e5f",
-  "sizeBytes": 2100257
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000020-42b0edd984e5\/mv.haluvi.stream-1000020.apk",
+  "sha256": "42b0edd984e5f7fbef6ebfeb2e247a58908195c9d5a2e889a8b0c3a05bde265e",
+  "sizeBytes": 2108633
 }
