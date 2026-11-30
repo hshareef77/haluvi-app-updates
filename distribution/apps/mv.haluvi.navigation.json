@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.navigation",
-  "versionCode": 43,
-  "versionName": "3.21.4",
-  "description": "oto update fix",
+  "versionCode": 46,
+  "versionName": "3.22.2",
+  "description": "explore bug fixed",
   "required": false,
-  "enabled": false,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.navigation-43-c472b2d429d9\/mv.haluvi.navigation-43.apk",
-  "sha256": "c472b2d429d91b89da309eaaf64473ad6cef433dda3e64708dc7317e5486b6b6",
-  "sizeBytes": 3136367
+  "enabled": true,
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.navigation-46-143e0205989a\/mv.haluvi.navigation-46.apk",
+  "sha256": "143e0205989a3edb82cdc98745f73d2e3c0c3e67e61e8b41348b559da94c15a0",
+  "sizeBytes": 3528423
 }
