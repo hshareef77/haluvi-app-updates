@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.haluvi.meeting",
+  "versionCode": 25,
+  "versionName": "0.16.4",
+  "description": "test conference",
+  "required": false,
+  "enabled": true,
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.meeting-25-f2fb2d21cc3d\/mv.haluvi.meeting-25.apk",
+  "sha256": "f2fb2d21cc3d1a4c21c35cf32299cf63a3979386c515730591ac02f5c961ccf6",
+  "sizeBytes": 57665479
+}
