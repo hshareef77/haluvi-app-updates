@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "packageName": "mv.newsupdate.reader",
+  "versionCode": 32,
+  "versionName": "0.4.15",
+  "description": "\n1. The screen won't lock while you're reading a story.\n2. Long-press a headline to read it aloud, or to copy or share the full story.\n3. In Settings, choose accessibility or media volume for reading.\n\nNew website: Atoll News.",
+  "required": false,
+  "enabled": true,
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.newsupdate.reader-32-da6775e5127d\/mv.newsupdate.reader-32.apk",
+  "sha256": "da6775e5127db97bad9e5160b0cc4d2232a76ee69024e7a70ae0aeb11add1610",
+  "sizeBytes": 2265236
+}
