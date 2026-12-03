@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "packageName": "com.hussainshareef.haluviexplorer",
+  "versionCode": 33,
+  "versionName": "0.2.0",
+  "description": "Simpler navigation and accessible offline exploration, with separate place and junction controls.",
+  "required": false,
+  "enabled": true,
+  "downloadUrl": "https://github.com/hshareef77/haluvi-app-updates/releases/download/com.hussainshareef.haluviexplorer-33-83dcb0933d75/Haluvi-Explorer-v0.2.0.apk",
+  "sha256": "83dcb0933d75d8ba585ad2d3243e28b7f7adbb9b13e54ffc5c075858168d9b85",
+  "sizeBytes": 5340867
+}
