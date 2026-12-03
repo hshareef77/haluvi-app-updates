@@ -18,9 +18,12 @@ jobs:
           apk=.github/distribution-stage/Haluvi-Explorer-v0.2.0.apk
           printf '%s  %s\n' 83dcb0933d75d8ba585ad2d3243e28b7f7adbb9b13e54ffc5c075858168d9b85 "$apk" | sha256sum --check
           tools="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          actual="$("$tools/apksigner" verify --print-certs "$apk" | awk '/^Signer #1 certificate SHA-256 digest:/ {print $NF}')"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/explorer-signature.txt"
+          actual="$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/explorer-signature.txt" | sed -n '1p' | tr -d ' :' | tr '[:upper:]' '[:lower:]')"
+          printf 'Signing certificate SHA-256 %s\n' "$actual"
           test "$actual" = 01342d0e68c396bd1232f58cdc17e23cf330b26688420fef0d822f8d4925d478
-          "$tools/aapt" dump badging "$apk" | sed -n '1p' | grep -F "package: name='com.hussainshareef.haluviexplorer' versionCode='33' versionName='0.2.0'"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/explorer-badging.txt"
+          grep -F "package: name='com.hussainshareef.haluviexplorer' versionCode='33' versionName='0.2.0'" "$RUNNER_TEMP/explorer-badging.txt"
           gh release create com.hussainshareef.haluviexplorer-33-83dcb0933d75 "$apk" --target main --latest=false \
             --title "Haluvi Explorer v0.2.0" \
             --notes "Approved Haluvi Explorer automatic update. This is the same signed APK as the Haluvi Explorer GitHub release."
