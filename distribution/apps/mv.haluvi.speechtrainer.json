@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "applicationName": "Haluvi Speech Trainer",
+  "packageName": "mv.haluvi.speechtrainer",
+  "versionCode": 22,
+  "versionName": "1.0.0",
+  "description": "Prepare, record, review, and export Dhivehi speech datasets on Android.",
+  "required": false,
+  "enabled": true,
+  "downloadUrl": "https://github.com/hshareef77/haluvi-app-updates/releases/download/mv.haluvi.speechtrainer-22-4e607721b29d/Haluvi-Speech-Trainer-v1.0.0.apk",
+  "sha256": "4e607721b29d232e99767f16babbf9d0bf82b5d88081c278253a9c1fdc756e10",
+  "sizeBytes": 2025880,
+  "signingCertificateSha256": "db0762d7f5ec5c272b1654ad5b4b8dd76c8953e7bacc3ba94c2f4dd5dd03f4b3",
+  "publishedAt": "2026-12-08T14:58:38Z"
+}
