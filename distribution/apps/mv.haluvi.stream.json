@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.stream",
-  "versionCode": 1000023,
-  "versionName": "2.7.1",
-  "description": "YouTube channels now play smoothly without delays, and screen readers, including jieshuo+ announce just the channel name when you switch channels.",
+  "versionCode": 1000024,
+  "versionName": "2.7.2",
+  "description": "Improved stream startup and YouTube buffering recovery, added custom radio and TV channels from stream links, and added separate pause\/resume recording controls.",
   "required": true,
   "enabled": true,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000023-caf98654d901\/mv.haluvi.stream-1000023.apk",
-  "sha256": "caf98654d901a6e15c6740af15a21334f19d9bd9ff92e7d0184ab2c990d4e9dc",
-  "sizeBytes": 2110917
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000024-34a4b85b86c9\/mv.haluvi.stream-1000024.apk",
+  "sha256": "34a4b85b86c94d61021f10571a437589037fbc6457e07e5033a36fae315fe40e",
+  "sizeBytes": 2116317
 }
