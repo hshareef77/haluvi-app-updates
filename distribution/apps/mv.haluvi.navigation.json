@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.navigation",
-  "versionCode": 60,
-  "versionName": "3.25.0",
-  "description": "Travel with more confidence! Open a bus route and tap “Live buses” to check bus locations and estimated arrival times.",
+  "versionCode": 65,
+  "versionName": "3.26.0",
+  "description": "live bus update improved",
   "required": false,
   "enabled": true,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.navigation-60-7199d6baf3d6\/mv.haluvi.navigation-60.apk",
-  "sha256": "7199d6baf3d698602683aae3851fbd60fefc97b96470fa1273556eccec6baf41",
-  "sizeBytes": 3587683
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.navigation-65-b423cb7cf737\/mv.haluvi.navigation-65.apk",
+  "sha256": "b423cb7cf737aacb5093c48b49a73eaa18c970b25e091ed123159b9f269df6e2",
+  "sizeBytes": 3607783
 }
