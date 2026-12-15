@@ -1,0 +1,34 @@
+name: Upload verified Haluvi Navigation 3.27.0 APK
+on:
+  push:
+    branches: [codex/haluvi-navigation-3.27.0-upload]
+    paths: [.github/workflows/haluvi-navigation-3.27.0-upload.yml]
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and attach the signed APK to the update draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGING_BLOB: '4a7ac38015da8be5601602179fc3a5b74786cfa8'
+          APK_SHA256: '74ea6b9eb9986f2ab9c64df54e98e90c977902f8bdfb723febacfda35f6af042'
+          APK_ASSET: 'Haluvi-Navigation-v3.27.0.apk'
+          APK_BYTES: '3670863'
+          RELEASE_ID: '483099781'
+          RELEASE_TAG: 'mv.haluvi.navigation-66-74ea6b9eb998'
+        run: |
+          set -euo pipefail
+          release_api="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          draft=$(gh api "$release_api")
+          jq -e --arg tag "$RELEASE_TAG" '.draft and .tag_name == $tag and (.assets | length) == 0' <<<"$draft"
+          apk="$RUNNER_TEMP/$APK_ASSET"
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$STAGING_BLOB" --jq .content | base64 --decode > "$apk"
+          test "$(stat -c '%s' "$apk")" = "$APK_BYTES"
+          printf '%s  %s
+' "$APK_SHA256" "$apk" | sha256sum --check --status
+          response="$RUNNER_TEMP/asset.json"
+          curl --fail-with-body --silent --show-error --max-time 60             -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.android.package-archive"             --data-binary @"$apk" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$APK_ASSET"             --output "$response"
+          jq -e --arg name "$APK_ASSET" --arg sha "sha256:$APK_SHA256" --argjson size "$APK_BYTES"             '.state == "uploaded" and .name == $name and .digest == $sha and .size == $size' "$response"
