@@ -27,8 +27,7 @@ jobs:
           apk="$RUNNER_TEMP/$APK_ASSET"
           gh api "repos/$GITHUB_REPOSITORY/git/blobs/$STAGING_BLOB" --jq .content | base64 --decode > "$apk"
           test "$(stat -c '%s' "$apk")" = "$APK_BYTES"
-          printf '%s  %s
-' "$APK_SHA256" "$apk" | sha256sum --check --status
+          printf '%s  %s\n' "$APK_SHA256" "$apk" | sha256sum --check --status
           response="$RUNNER_TEMP/asset.json"
           curl --fail-with-body --silent --show-error --max-time 60             -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.android.package-archive"             --data-binary @"$apk" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$APK_ASSET"             --output "$response"
           jq -e --arg name "$APK_ASSET" --arg sha "sha256:$APK_SHA256" --argjson size "$APK_BYTES"             '.state == "uploaded" and .name == $name and .digest == $sha and .size == $size' "$response"
