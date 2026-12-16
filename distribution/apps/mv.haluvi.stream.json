@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "packageName": "mv.haluvi.stream",
-  "versionCode": 1000024,
-  "versionName": "2.7.2",
-  "description": "Improved stream startup and YouTube buffering recovery, added custom radio and TV channels from stream links, and added separate pause\/resume recording controls.",
-  "required": true,
+  "versionCode": 1000044,
+  "versionName": "2.8.9",
+  "description": "Improved streaming reliability, including YouTube channels. You can now add, edit and delete your own channels. Tap the Current Channel button at the top of the screen to access Add New Channel and My Channels. You can also easily adjust the date and time for scheduled recordings using accessible sliders.",
+  "required": false,
   "enabled": true,
-  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000024-34a4b85b86c9\/mv.haluvi.stream-1000024.apk",
-  "sha256": "34a4b85b86c94d61021f10571a437589037fbc6457e07e5033a36fae315fe40e",
-  "sizeBytes": 2116317
+  "downloadUrl": "https:\/\/github.com\/hshareef77\/haluvi-app-updates\/releases\/download\/mv.haluvi.stream-1000044-2c8094a8357b\/mv.haluvi.stream-1000044.apk",
+  "sha256": "2c8094a8357b066f6d9faf27659fb64a8cd3e5889abe456231097974104a3752",
+  "sizeBytes": 2201374
 }
